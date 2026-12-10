@@ -1,14 +1,19 @@
+
+
+
+
 # Fintoc
   
-Module to connect to Fintoc 
+Module to interact with Fintoc from Rocketbot through its REST API.  
 
-*Read this in other languages: [English](Manual_Fintoc.md), [Portugues](Manual_Fintoc.pr.md), [Español](Manual_Fintoc.es.md).*
+*Read this in other languages: [English](Manual_Fintoc.md), [Português](Manual_Fintoc.pr.md), [Español](Manual_Fintoc.es.md)*
   
 ![banner](imgs/Banner_Fintoc.png)
 ## How to install this module
   
-__Download__ and __install__ the content in 'modules' folder in Rocketbot path  
-
+To install the module in Rocketbot Studio, it can be done in two ways:
+1. Manual: __Download__ the .zip file and unzip it in the modules folder. The folder name must be the same as the module and inside it must have the following files and folders: \__init__.py, package.json, docs, example and libs. If you have the application open, refresh your browser to be able to use the new module.
+2. Automatic: When entering Rocketbot Studio on the right margin you will find the **Addons** section, select **Install Mods**, search for the desired module and press install.  
 
 ## How to use this module
 
@@ -24,6 +29,7 @@ Connect with Fintoc using your Secret Key
 |Parameters|Description|example|
 | --- | --- | --- |
 |Secret Key|Fintoc Secret Key|sk_test_9c8d8CeyBTx1VcJzuDgpm4H-bywJCeSx|
+|Connection timeout (sec)|Maximum seconds to establish the connection with Fintoc. Default 30.|30|
 |Assign result to variable|Assign connection result to variable|result|
 
 ### List Links

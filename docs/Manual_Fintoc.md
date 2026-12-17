@@ -29,7 +29,7 @@ Connect with Fintoc using your Secret Key
 |Parameters|Description|example|
 | --- | --- | --- |
 |Secret Key|Fintoc Secret Key|sk_test_9c8d8CeyBTx1VcJzuDgpm4H-bywJCeSx|
-|Connection timeout (sec)|Maximum seconds to establish the connection with Fintoc. Default 30.|30|
+|Connection timeout (sec)|Maximum time to establish a connection with Fintoc, in seconds. Default 30 seconds.|30|
 |Assign result to variable|Assign connection result to variable|result|
 
 ### List Links

@@ -29,7 +29,7 @@ Conecte-se com Fintoc usando sua Secret Key
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
 |Secret Key|Secret Key de Fintoc|sk_test_9c8d8CeyBTx1VcJzuDgpm4H-bywJCeSx|
-|Tempo para conectar (seg)|Segundos máximos para estabelecer a conexão com o Fintoc. Padrão 30.|30|
+|Tempo para conectar (seg)|Tempo máximo para estabelecer uma conexão com o Fintoc, em segundos. Padrão 30 segundos.|30|
 |Atribuir resultado a variável|Atribuir resultado da conexão a variável|result|
 
 ### Listar Links

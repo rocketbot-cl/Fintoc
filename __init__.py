@@ -43,14 +43,6 @@ DEFAULT_CONNECT_TIMEOUT = 30  # segundos para establecer la conexión
 DEFAULT_READ_TIMEOUT = 60     # segundos para esperar la respuesta
 
 
-def to_seconds(value, default):
-    try:
-        value = float(value)
-        return value if value > 0 else default
-    except (TypeError, ValueError):
-        return default
-
-
 def request(method, url, timeout, **kwargs):
     try:
         return requests.request(method, url, timeout=timeout, **kwargs)
@@ -64,8 +56,18 @@ def request(method, url, timeout, **kwargs):
 class Fintoc:
 
     def __init__(self, api_key,timeout=None):
+        
         self.api_key = api_key
-        self.timeout= (DEFAULT_CONNECT_TIMEOUT, to_seconds(timeout, DEFAULT_READ_TIMEOUT))
+        
+        if timeout not in (None, ""):
+            try:
+                timeout = float(timeout)
+            except ValueError:
+                raise Exception("El timeout debe ser un número de segundos")
+            if timeout <= 0:
+                raise Exception("El timeout debe ser mayor que 0")
+        
+        self.timeout=(timeout if timeout not in (None, "") else DEFAULT_CONNECT_TIMEOUT, DEFAULT_READ_TIMEOUT)
         self.getCert()
 
 
@@ -126,7 +128,7 @@ class Fintoc:
         return r.json()
 
 
-    def listMovements(self, account_id, link_token, only_id, timeout):
+    def listMovements(self, account_id, link_token, only_id):
         url = f"https://api.fintoc.com/v1/accounts/{account_id}/movements?link_token={link_token}"
         r = requests.get(url, headers=self.headers, timeout= self.timeout)
 

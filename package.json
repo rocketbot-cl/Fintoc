@@ -81,9 +81,9 @@
                             "pr": "Tempo para conectar (seg):"
                         },
                         "description": {
-                            "es": "Segundos máximos para establecer la conexión con Fintoc. Por defecto 30.",
-                            "en": "Maximum seconds to establish the connection with Fintoc. Default 30.",
-                            "pr": "Segundos máximos para estabelecer a conexão com o Fintoc. Padrão 30."
+                            "es": "Tiempo máximo para establecer la conexión con Fintoc, en segundos. Por defecto: 30 segundos.",
+                            "en": "Maximum time to establish a connection with Fintoc, in seconds. Default: 30 seconds.",
+                            "pr": "Tempo máximo para estabelecer uma conexão com o Fintoc, em segundos. Padrão: 30 segundos."
                         },
                         "id": "timeout",
                         "css": "col-md-6",

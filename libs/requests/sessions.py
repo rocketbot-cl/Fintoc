@@ -282,7 +282,7 @@ class SessionRedirectMixin(object):
         :rtype: dict
         """
         headers = prepared_request.headers
-        scheme = urlparse(prepared_request.url).scheme
+        scheme = urlparse(prepared_request.url).schemeF
         new_proxies = resolve_proxies(prepared_request, proxies, self.trust_env)
 
         if 'Proxy-Authorization' in headers:

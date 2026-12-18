@@ -39,10 +39,35 @@ if fintoc_libs_path not in sys.path:
 
 global fintoc_mod
 
+DEFAULT_CONNECT_TIMEOUT = 30  # segundos para establecer la conexión
+DEFAULT_READ_TIMEOUT = 60     # segundos para esperar la respuesta
+
+
+def request(method, url, timeout, **kwargs):
+    try:
+        return requests.request(method, url, timeout=timeout, **kwargs)
+    except requests.exceptions.ConnectTimeout:
+        raise Exception(f"Could not connect to Fintoc within {timeout[0]:g} seconds.")
+    except requests.exceptions.ReadTimeout:
+        raise Exception(f"Fintoc did not respond within {timeout[1]:g} seconds.")
+    except requests.exceptions.ConnectionError as e:
+        raise Exception(f"Connection error with Fintoc: {e}")
+    
 class Fintoc:
 
-    def __init__(self, api_key):
+    def __init__(self, api_key,timeout=None):
+        
         self.api_key = api_key
+        
+        if timeout not in (None, ""):
+            try:
+                timeout = float(timeout)
+            except ValueError:
+                raise Exception("El timeout debe ser un número de segundos")
+            if timeout <= 0:
+                raise Exception("El timeout debe ser mayor que 0")
+        
+        self.timeout=(timeout if timeout not in (None, "") else DEFAULT_CONNECT_TIMEOUT, DEFAULT_READ_TIMEOUT)
         self.getCert()
 
 
@@ -53,7 +78,7 @@ class Fintoc:
             'Authorization': '{}'.format(self.api_key)
         }
 
-        r = requests.get(self.base_url, headers=self.headers)
+        r = request("get", self.base_url, timeout=self.timeout, headers=self.headers)
 
         if r.status_code == 200:
             return True
@@ -67,7 +92,7 @@ class Fintoc:
         if status:
             url += f"?status={status}"
 
-        r = requests.get(url, headers=self.headers)
+        r = requests.get(url, headers=self.headers, timeout=self.timeout)
 
         if only_id:
             return [link["id"] for link in r.json()]
@@ -77,19 +102,19 @@ class Fintoc:
 
     def retrieveLink(self, link_token):
         url = f"https://api.fintoc.com/v1/links/{link_token}"
-        r = requests.get(url, headers=self.headers)
+        r = requests.get(url, headers=self.headers, timeout=self.timeout)
         return r.json()
 
 
     def listInvoices(self, link_token):
         url = f"https://api.fintoc.com/v1/invoices?link_token={link_token}"
-        r = requests.get(url, headers=self.headers)
+        r = requests.get(url, headers=self.headers, timeout=self.timeout)
         return r.json()
 
 
     def listAccounts(self, only_id, link_token):
         url = f"https://api.fintoc.com/v1/accounts?link_token={link_token}"
-        r = requests.get(url, headers=self.headers)
+        r = requests.get(url, headers=self.headers, timeout=self.timeout)
 
         if only_id:
             return [link["id"] for link in r.json()]
@@ -99,13 +124,13 @@ class Fintoc:
 
     def retrieveAccount(self, account_id, link_token):
         url = f"https://api.fintoc.com/v1/accounts/{account_id}?link_token={link_token}"
-        r = requests.get(url, headers=self.headers)
+        r = requests.get(url, headers=self.headers, timeout=self.timeout)
         return r.json()
 
 
     def listMovements(self, account_id, link_token, only_id):
         url = f"https://api.fintoc.com/v1/accounts/{account_id}/movements?link_token={link_token}"
-        r = requests.get(url, headers=self.headers)
+        r = requests.get(url, headers=self.headers, timeout= self.timeout)
 
         if only_id:
             return [link["id"] for link in r.json()]
@@ -115,7 +140,7 @@ class Fintoc:
 
     def retrieveMovement(self, movement_id, account_id, link_token):
         url = f"https://api.fintoc.com/v1/accounts/{account_id}/movements/{movement_id}?link_token={link_token}"
-        r = requests.get(url, headers=self.headers)
+        r = requests.get(url, headers=self.headers, timeout=self.timeout)
         return r.json()
 
 
@@ -127,8 +152,9 @@ try:
         try:
             api_key = GetParams("secret_key")
             result = GetParams("result")
+            timeout = GetParams("timeout")
 
-            fintoc_mod = Fintoc(api_key)
+            fintoc_mod = Fintoc(api_key, timeout)
 
             SetVar(result, True)
 
@@ -164,7 +190,7 @@ try:
         link_token = GetParams("link_token")
         result = GetParams("result")
         only_id = GetParams("only_id")
-
+        
         if only_id:
             only_id = True if only_id == "True" else False
 

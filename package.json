@@ -1,8 +1,13 @@
 {
     "author": "Nicolas Garcia",
     "description": "Módulo para conectarse a Fintoc",
+    "description_lang": {
+        "en": "Module to interact with Fintoc from Rocketbot through its REST API.",
+        "es": "Modulo para interactuar con Fintoc desde Rocketbot mediante API REST.",
+        "pr": "Modulo para interagir com o Fintoc a partir do Rocketbot por meio da API REST."
+    },
     "disclaimer": "THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM “AS IS” WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "license": "MIT",
     "homepage": "http://rocketbot.com/",
     "linux": true,
@@ -62,6 +67,27 @@
                         },
                         "id": "secret_key",
                         "css": "col-md-6"
+                    },
+                    {
+                        "type": "input",
+                        "placeholder": {
+                            "es": "30",
+                            "en": "30",
+                            "pr": "30"
+                        },
+                        "title": {
+                            "es": "Tiempo para conectar (seg):",
+                            "en": "Connection timeout (sec):",
+                            "pr": "Tempo para conectar (seg):"
+                        },
+                        "description": {
+                            "es": "Tiempo máximo para establecer la conexión con Fintoc, en segundos. Por defecto: 30 segundos.",
+                            "en": "Maximum time to establish a connection with Fintoc, in seconds. Default: 30 seconds.",
+                            "pr": "Tempo máximo para estabelecer uma conexão com o Fintoc, em segundos. Padrão: 30 segundos."
+                        },
+                        "id": "timeout",
+                        "css": "col-md-6",
+                        "required": false
                     },
                     {
                         "type": "input",

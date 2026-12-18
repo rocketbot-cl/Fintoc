@@ -1,18 +1,18 @@
+
+
+
+
 # Fintoc
   
-Module to connect to Fintoc  
+Module to interact with Fintoc from Rocketbot through its REST API.  
 
-*Read this in other languages: [English](README.md), [Portugues](README.pr.md), [Español](README.es.md).*
+*Read this in other languages: [English](README.md), [Português](README.pr.md), [Español](README.es.md)*
 
 ## How to install this module
   
-__Download__ and __install__ the content in 'modules' folder in Rocketbot path  
-
-
-## How to use this module
-
-1. You must previously obtain the link_token of the links that have connected to your Fintoc account. Queries on the links that are made from the module will always return the link_token with Null value, so you can not get the link_token of a link that has already been connected. These link_token can only be obtained once, if the link_token is lost, you must reconnect the link with your Fintoc account. 
-2. In order to connect, you will need to consult your Secret key from the API Keys section of your Fintoc account.
+To install the module in Rocketbot Studio, it can be done in two ways:
+1. Manual: __Download__ the .zip file and unzip it in the modules folder. The folder name must be the same as the module and inside it must have the following files and folders: \__init__.py, package.json, docs, example and libs. If you have the application open, refresh your browser to be able to use the new module.
+2. Automatic: When entering Rocketbot Studio on the right margin you will find the **Addons** section, select **Install Mods**, search for the desired module and press install.  
 
 
 ## Overview
